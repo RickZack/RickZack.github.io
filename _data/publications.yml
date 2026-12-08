@@ -1,0 +1,72 @@
+- id: prefix-lm
+  year: 2026
+  venue: arXiv
+  distinction: Preprint
+  selected: true
+  title: "Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference"
+  authors: ["Riccardo Zaccone*", "Avi Trost*", Martín Bravo, Xinyang Xu, Alexander Yun, Frederic Sala, Carlo Masone, Stefanos Laskaridis, Samuel Horváth]
+  note: "* Equal contribution"
+  summary: A width-adaptive Transformer that reuses intermediate computations and shares its KV cache across nested submodels during generation.
+  url: https://arxiv.org/abs/2611.41819
+  links:
+    - {label: PDF, url: "https://arxiv.org/pdf/2611.41819"}
+- id: flexrank
+  year: 2026
+  venue: ICML
+  distinction: Spotlight
+  selected: true
+  title: "FlexRank: Nested Low-Rank Knowledge Decomposition for Adaptive Model Deployment"
+  authors: [Riccardo Zaccone, Stefanos Laskaridis, Marco Ciccone, Samuel Horváth]
+  summary: Builds nested, weight-sharing submodels from a pretrained model so it can run at different deployment budgets.
+  url: https://proceedings.mlr.press/v306/zaccone26a.html
+  image: /assets/images/flexrank-logo.png
+  image_alt: FlexRank logo
+  links:
+    - {label: Project, url: "https://rickzack.github.io/FlexRank/"}
+    - {label: Code, url: "https://github.com/RickZack/FlexRank"}
+- id: momentum
+  year: 2026
+  venue: Machine Learning
+  title: On the Limits of Momentum in Decentralized and Federated Optimization
+  authors: [Riccardo Zaccone, Sai Praneeth Karimireddy, Carlo Masone]
+  summary: Characterizes when classical momentum and decreasing step sizes fail to overcome data heterogeneity under cyclic client participation.
+  url: https://doi.org/10.1007/s10994-026-07204-w
+- id: ghbm
+  year: 2025
+  venue: TMLR
+  selected: true
+  title: Communication-Efficient Heterogeneous Federated Learning with Generalized Heavy-Ball Momentum
+  authors: [Riccardo Zaccone, Sai Praneeth Karimireddy, Carlo Masone, Marco Ciccone]
+  summary: Generalizes heavy-ball momentum to handle heterogeneous client data under partial participation.
+  url: https://tmlr.infinite-conf.org/paper_pages/LNoFjcLywb.html
+  image: /assets/images/ghbm-logo.png
+  image_alt: GHBM project logo
+  links:
+    - {label: Project, url: "https://rickzack.github.io/GHBM/"}
+    - {label: Code, url: "https://github.com/RickZack/GHBM"}
+- id: meshvpr
+  year: 2024
+  venue: ECCV
+  title: "MeshVPR: Citywide Visual Place Recognition Using 3D Meshes"
+  authors: [Gabriele Berton, Lorenz Junglas, Riccardo Zaccone, Thomas Pollok, Barbara Caputo, Carlo Masone]
+  summary: Aligns features from photographs and images rendered from textured 3D meshes for citywide visual place recognition.
+  url: https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/9464_ECCV_2024_paper.php
+  links:
+    - {label: Project, url: "https://meshvpr.github.io/"}
+- id: distributed-cosplace
+  year: 2024
+  venue: Frontiers in Robotics and AI
+  title: Distributed training of CosPlace for large-scale visual place recognition
+  authors: [Riccardo Zaccone, Gabriele Berton, Carlo Masone]
+  summary: Parallelizes CosPlace training across workers for visual place recognition.
+  url: https://doi.org/10.3389/frobt.2024.1386464
+- id: fedseq
+  year: 2022
+  venue: ICPR
+  title: Speeding up Heterogeneous Federated Learning with Sequentially Trained Superclients
+  authors: ["Riccardo Zaccone*", "Andrea Rizzardi*", Debora Caldarola, Marco Ciccone, Barbara Caputo]
+  note: "* Equal contribution"
+  summary: Groups clients with complementary data distributions and trains sequentially within each group.
+  url: https://ieeexplore.ieee.org/document/9956084
+  links:
+    - {label: Code, url: "https://github.com/RickZack/FedSeq"}

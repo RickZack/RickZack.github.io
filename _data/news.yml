@@ -1,0 +1,14 @@
+- date: "2026-12-01"
+  text: "We released [Prefix-LM](https://arxiv.org/abs/2611.41819), a Transformer architecture that reuses computation across model widths during generation."
+- date: "2026-11-30"
+  text: "Our [paper on the limits of momentum](https://doi.org/10.1007/s10994-026-07204-w) appeared in *Machine Learning*."
+- date: "2026-10-27"
+  slides: /assets/slides/phd-defense.pdf
+  text: >-
+    I completed my PhD in Computer and Control Engineering at Politecnico di Torino,
+    defending [*Algorithms and architectures for distributed training of deep neural networks*](https://iris.polito.it/handle/11583/3017774).
+    My [defense committee](https://www.polito.it/en/education/phd-programmes/phd-programmes/computer-and-control-engineering/news/news?idn=30729)
+    included Sophie Fosson (Politecnico di Torino), Nicholas Lane (University of Cambridge),
+    and Sebastian Stich (CISPA Helmholtz Center for Information Security).
+- date: "2026-07-08"
+  text: "We presented [FlexRank](https://rickzack.github.io/FlexRank/) as a spotlight at ICML in Seoul."

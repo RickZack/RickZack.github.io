@@ -1,0 +1,9 @@
+<ul class="records">
+  {% for course in site.data.teaching.courses %}
+    <li>
+      <h3>{{ course.title | escape }}</h3>
+      <p class="meta">Teaching assistant · {{ course.program | escape }} · {{ course.years | escape }}</p>
+      {% if course.details %}<p>{{ course.details | escape }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

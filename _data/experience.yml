@@ -1,0 +1,22 @@
+- role: Postdoctoral Associate
+  institution: Mohamed bin Zayed University of Artificial Intelligence
+  date: Nov 2026 – present
+  url: https://mbzuai.ac.ae/
+  logo: /assets/images/mbzuai-navy.webp
+  logo_dark: /assets/images/mbzuai-sand.webp
+  details: Working with Samuel Horváth on adaptive inference for language models.
+- role: Visiting PhD researcher
+  institution: Mohamed bin Zayed University of Artificial Intelligence
+  date: Oct 2025 – Feb 2026
+  url: https://mbzuai.ac.ae/
+  logo: /assets/images/mbzuai-navy.webp
+  logo_dark: /assets/images/mbzuai-sand.webp
+  details: Worked with Samuel Horváth on efficient model deployment and distributed training.
+- role: PhD in Computer and Control Engineering
+  institution: Politecnico di Torino
+  date: 2023–2026
+  url: https://www.polito.it/didattica/dottorato-di-ricerca/alumni?p=066529
+  logo: /assets/images/polito.svg
+  details: Advised by Barbara Caputo and Carlo Masone.
+  link_label: Doctoral thesis
+  link_url: https://iris.polito.it/handle/11583/3017774

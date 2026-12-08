@@ -1,0 +1,6 @@
+title: Riccardo Zaccone
+description: Research in adaptive inference and distributed machine learning
+url: https://rickzack.github.io
+baseurl: ""
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, academic-homepage.html]

@@ -1,0 +1,8 @@
+{%- if include.icon -%}
+  {%- assign icon_path = '/assets/icons/' | append: include.icon | append: '.svg' -%}
+  <a class="profile-icon profile-icon--{{ include.icon | escape }}" href="{{ include.url | escape }}" aria-label="{{ include.label | escape }}" title="{{ include.label | escape }}">
+    <span class="profile-glyph" style="--glyph: url('{{ icon_path | relative_url }}')" aria-hidden="true"></span>
+  </a>
+{%- else -%}
+  <a href="{{ include.url | escape }}">{{ include.label | escape }}</a>
+{%- endif -%}

@@ -1,0 +1,134 @@
+---
+layout: default
+---
+{% assign profile = site.data.profile %}
+<header class="intro" id="about">
+  {% if profile.portrait %}<img class="portrait" src="{{ profile.portrait | relative_url }}" alt="Portrait of {{ profile.name | escape }}" width="192" height="192" fetchpriority="high">{% endif %}
+  <div>
+    <div class="profile-heading">
+      <h1 lang="it">{{ profile.name | escape }}</h1>
+      {% if profile.pronunciation_audio %}
+      <button class="pronunciation-button" type="button" aria-label="Italian pronunciation of {{ profile.name | escape }}" title="Italian pronunciation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+        </svg>
+      </button>
+      {% endif %}
+    </div>
+    {% if profile.pronunciation_audio %}
+      <audio id="name-pronunciation" preload="none" src="{{ profile.pronunciation_audio | relative_url }}"></audio>
+      <p class="pronunciation-status" role="status"></p>
+    {% endif %}
+    <p class="role">{{ profile.role | escape }}</p>
+    <ul class="links profile-links" aria-label="Contact and profiles">
+      {% for link in profile.links %}
+        <li>{% include profile-link.html url=link.url label=link.label icon=link.icon %}</li>
+      {% endfor %}
+      {% if profile.cv %}
+        {% assign cv_url = profile.cv | relative_url %}
+        <li>{% include profile-link.html url=cv_url label="CV" icon="cv" %}</li>
+      {% endif %}
+    </ul>
+    <div class="bio">{{ content }}</div>
+    {% if profile.collaboration %}
+      {% assign email = profile.links | where: 'icon', 'email' | first %}
+      <aside class="collaboration-callout" aria-labelledby="collaboration-title">
+        <div>
+          <h2 id="collaboration-title">{{ profile.collaboration.title | escape }}</h2>
+          <p>{{ profile.collaboration.text | escape }}</p>
+        </div>
+        {% if email %}<a href="{{ email.url | escape }}">Email me</a>{% endif %}
+      </aside>
+    {% endif %}
+  </div>
+</header>
+<section class="ruled" id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Research</h2>
+  <div class="topics">
+    {% for topic in site.data.research %}
+      <article>
+        <h3>{{ topic.title | escape }}</h3>
+        <p>{{ topic.text | escape }}</p>
+        {% if topic.papers %}
+          <div class="key-works-row">
+            <span class="key-works-label">Key works</span>
+            <ul class="key-works" role="list" aria-label="Key works">
+              {% for paper in topic.papers %}
+                {% assign publication = site.data.publications | where: 'id', paper.id | first %}
+                <li>
+                  <a href="{{ '/publications/' | relative_url }}#{{ paper.id | escape }}">
+                    {{ paper.label | escape }}
+                    {% if publication %}<span>({{ publication.venue | escape }} {{ publication.year }}{% if publication.distinction %}, {{ publication.distinction | escape }}{% endif %})</span>{% endif %}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="ruled" id="selected" aria-labelledby="selected-title">
+  <h2 id="selected-title">Selected publications</h2>
+  {% assign selected = site.data.publications | where: 'selected', true %}
+  <ul class="papers">
+    {% for paper in selected %}{% include paper.html paper=paper featured=true %}{% endfor %}
+  </ul>
+  <div class="section-link">{% include resource-link.html url="/publications/" label="All publications" icon="publications" %}</div>
+</section>
+<section class="ruled" id="news" aria-labelledby="news-title">
+  <h2 id="news-title">News</h2>
+  {% assign news = site.data.news | sort: 'date' | reverse %}
+  <ul class="timeline">
+    {% for item in news %}
+      <li>
+        <time class="meta" datetime="{{ item.date }}">{{ item.date | date: '%b %Y' }}</time>
+        <div>
+          {{ item.text | markdownify }}
+          {% if item.slides %}{% include resource-link.html url=item.slides label="Defense slides" icon="slides" %}{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="ruled" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience &amp; education</h2>
+  <ul class="timeline experience-timeline">
+    {% for entry in site.data.experience %}
+      <li>
+        <div class="experience-meta">
+          <span class="meta">{{ entry.date | escape }}</span>
+          {% if entry.logo %}
+            <span class="institution-logo{% if entry.logo_dark %} institution-logo--paired{% endif %}">
+              <img src="{{ entry.logo | relative_url }}" alt="" loading="lazy">
+              {% if entry.logo_dark %}
+                <img class="institution-logo-dark" src="{{ entry.logo_dark | relative_url }}" alt="" loading="lazy">
+              {% endif %}
+            </span>
+          {% endif %}
+        </div>
+        <div>
+          <h3>{{ entry.role | escape }}</h3>
+          <p><a href="{{ entry.url | escape }}">{{ entry.institution | escape }}</a></p>
+          <p>{{ entry.details | escape }}{% if entry.link_url %} <a href="{{ entry.link_url | escape }}">{{ entry.link_label | escape }}</a>.{% endif %}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="ruled" id="teaching" aria-labelledby="teaching-title">
+  <h2 id="teaching-title">Teaching &amp; service</h2>
+  <section aria-labelledby="teaching-summary-title">
+    <h3 id="teaching-summary-title">Teaching</h3>
+    <p>Teaching assistant at Politecnico di Torino for Machine Learning and Deep Learning and for Algorithms and Data Structures.</p>
+    {% for lecture in site.data.teaching.lectures %}
+      <p><a href="{{ '/teaching/' | relative_url }}#{{ lecture.id | escape }}">{{ lecture.title | escape }}</a>, an invited lecture for {{ lecture.course | escape }}.</p>
+    {% endfor %}
+  </section>
+  <section class="reviewing-summary" aria-labelledby="reviewing-summary-title">
+    <h3 id="reviewing-summary-title">Reviewing recognition</h3>
+    {% include awards.html %}
+  </section>
+  <a class="section-link" href="{{ '/teaching/' | relative_url }}">Teaching and service details</a>
+</section>

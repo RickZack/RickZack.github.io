@@ -1,0 +1,17 @@
+courses:
+  - title: Machine Learning and Deep Learning
+    program: MSc in Data Science and Engineering
+    years: 2023–24 and 2024–25
+    details: Supported student projects on federated learning.
+  - title: Algorithms and Data Structures
+    program: BSc in Computer Engineering
+    years: 2023–24 and 2024–25
+lectures:
+  - id: federated-learning
+    title: "Federated Learning: Principles, Algorithms and Current Challenges"
+    course: Machine Learning for Mathematical Engineering
+    years: 2024–25
+    slides: /assets/slides/mlme-federated-learning.pdf
+awards:
+  - {title: Gold Reviewer, venue: ICML, years: "2026"}
+  - {title: Top Reviewer, venue: NeurIPS, years: "2024 and 2025"}

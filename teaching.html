@@ -1,0 +1,30 @@
+---
+layout: default
+title: Teaching & Service
+permalink: /teaching/
+---
+<header class="page-heading">
+  <h1>Teaching &amp; Service</h1>
+</header>
+<section class="ruled" aria-labelledby="courses">
+  <h2 id="courses">Courses at Politecnico di Torino</h2>
+  {% include teaching.html %}
+</section>
+{% if site.data.teaching.lectures %}
+<section class="ruled" aria-labelledby="invited-lectures">
+  <h2 id="invited-lectures">Invited lectures</h2>
+  <ul class="records">
+    {% for lecture in site.data.teaching.lectures %}
+      <li id="{{ lecture.id | escape }}">
+        <h3>{{ lecture.title | escape }}</h3>
+        <p class="meta">{{ lecture.course | escape }} · Politecnico di Torino · {{ lecture.years | escape }}</p>
+        {% include resource-link.html url=lecture.slides label="Lecture slides" icon="slides" %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+<section class="ruled" aria-labelledby="reviewing">
+  <h2 id="reviewing">Reviewing recognition</h2>
+  {% include awards.html %}
+</section>

@@ -1,0 +1,26 @@
+name: Riccardo Zaccone
+pronunciation_audio: /assets/audio/riccardo-zaccone-it.mp3
+role: Postdoctoral Associate, MBZUAI
+portrait: /assets/images/portrait.webp
+collaboration:
+  title: Research collaborations
+  text: >-
+    If you’d like to collaborate on efficient language models, from distributed training and model compression
+    to adaptive inference, I’d love to hear from you.
+cv:
+links:
+  - label: Email
+    icon: email
+    url: mailto:riccardo.zaccone@mbzuai.ac.ae
+  - label: Google Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=7gyywFsAAAAJ
+  - label: GitHub
+    icon: github
+    url: https://github.com/RickZack
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/riccardozacc/
+  - label: X
+    icon: x
+    url: https://x.com/RickZack96

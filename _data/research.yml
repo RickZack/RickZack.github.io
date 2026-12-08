@@ -1,0 +1,10 @@
+- title: Adaptive inference
+  text: I study how one model can serve different compute budgets and reuse computation when a prediction needs more capacity.
+  papers:
+    - {id: flexrank, label: FlexRank}
+    - {id: prefix-lm, label: Prefix-LM}
+- title: Distributed learning
+  text: I design and analyze optimization methods for learning across clients with different data and intermittent participation.
+  papers:
+    - {id: ghbm, label: GHBM}
+    - {id: momentum, label: Limits of Momentum}

@@ -1,0 +1,11 @@
+pages:
+  - {label: About, url: /}
+  - {label: Publications, url: /publications/}
+  - {label: Teaching & Service, url: /teaching/}
+sections:
+  - {label: About, id: about}
+  - {label: Research, id: research}
+  - {label: Selected publications, id: selected}
+  - {label: News, id: news}
+  - {label: Experience, id: experience}
+  - {label: Teaching & service, id: teaching}
